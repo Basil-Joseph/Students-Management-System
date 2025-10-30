@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students List </title>
+</head>
+<body>
+<h2>options</h2>
+<form>
+    Roll: <input type="number" name="roll">
+    Name: <input type="text" name="name">
+    Age: <input type="number" name="age">
+    DOB: <input type="date" name="dob"><br><br>
+    <button formaction="/students/save" formmethod="post">Save / Update</button>
+    <button formaction="/students/find" formmethod="get">Retrive</button>
+    <button formaction="/students/delete" formmethod="get">Delete</button>
+</form>
+
+
+<h2>Students</h2>
+<table border="1">
+    <tr>
+        <th>Roll</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>DOB</th>
+    </tr>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.roll}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.age}"></td>
+        <td th:text="${s.dob}"></td>
+    </tr>
+</table>
+</body>
+</html>
